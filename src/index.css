@@ -1,0 +1,42 @@
+:root {
+  font-family:
+    'Space Grotesk',
+    'Avenir Next',
+    'Segoe UI',
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at top, rgba(255, 151, 93, 0.13), transparent 32%),
+    radial-gradient(circle at 80% 20%, rgba(96, 145, 255, 0.12), transparent 20%),
+    linear-gradient(180deg, #06070c, #05060a 42%, #070b14);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --text-primary: #f5f7fc;
+  --text-secondary: rgba(245, 247, 252, 0.72);
+  --text-muted: rgba(245, 247, 252, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
