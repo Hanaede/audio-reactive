@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { VisualEngine } from '../lib/runtime/visual-engine'
 import { useAppStore } from '../store/useAppStore'
 
@@ -8,22 +8,18 @@ export function VisualStage() {
   const currentPreset = useAppStore((state) => state.currentPreset)
   const setPerformanceMetric = useAppStore((state) => state.setPerformanceMetric)
 
-  const reportFps = useEffectEvent((fps: number) => {
-    setPerformanceMetric('fps', fps)
-  })
-
   useEffect(() => {
     if (!containerRef.current) {
       return
     }
 
     engineRef.current = new VisualEngine(containerRef.current, (fps) => {
-      reportFps(fps)
+      setPerformanceMetric('fps', fps)
     })
     return () => {
       engineRef.current?.dispose()
     }
-  }, [])
+  }, [setPerformanceMetric])
 
   useEffect(() => {
     engineRef.current?.setScene(currentPreset.scene.id)

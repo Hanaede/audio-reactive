@@ -44,7 +44,7 @@ npm run tauri:build
 Release con auto-update firmado:
 
 ```bash
-export AUDIO_REACTIVE_RELEASE_BASE_URL="https://github.com/Hanaede/audio-reactive/releases/download/v0.1.0"
+export AUDIO_REACTIVE_RELEASE_BASE_URL="https://github.com/Hanaede/audio-reactive/releases/download/v0.1.1"
 npm run release:mac
 ```
 
